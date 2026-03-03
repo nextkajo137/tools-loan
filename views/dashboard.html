@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Tool Loan - Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div>Hi, <b>{{username}}</b> <span class="badge role-{{role}}">{{role}}</span></div>
+    <div><a href="/logout">Logout</a></div>
+  </div>
+
+  <div class="grid">
+    <!-- KIRI: daftar tools -->
+    <div class="card">
+      <h2>Daftar Tools</h2>
+      <table>
+        <thead>
+          <tr><th>Nama</th><th>Stock</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          {{toolsRows}}
+        </tbody>
+      </table>
+
+      {{adminAddTool}}
+    </div>
+
+    <!-- KANAN: pinjaman aktif + history + ganti password -->
+    <div class="card">
+      <h2>Pinjaman Aktif Kamu</h2>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Borrowed</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          {{loansRows}}
+        </tbody>
+      </table>
+
+      <hr/>
+
+      <h2>History Pinjaman (50 terakhir)</h2>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Borrowed</th><th>Returned</th></tr>
+        </thead>
+        <tbody>
+          {{historyRows}}
+        </tbody>
+      </table>
+
+      <hr/>
+
+      <h2>Ganti Password</h2>
+      <form method="POST" action="/password/change">
+        <label>Password lama</label>
+        <input name="old_password" type="password" required />
+
+        <label>Password baru</label>
+        <input name="new_password" type="password" required />
+
+        <button type="submit">Ganti</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
