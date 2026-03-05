@@ -21,6 +21,8 @@
 html,body{ height:100%; }
 
 body{
+  position: relative;
+  isolation: isolate; /* bikin pseudo-element bisa di-layering rapi */
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   margin:0;
   color:var(--text);
@@ -36,14 +38,20 @@ body::before{
   content:"";
   position:fixed;
   inset:-120px;
+  z-index:-1;
+  pointer-events:none;
+
   background:
     radial-gradient(closest-side at 20% 30%, rgba(109,94,252,.18), transparent 70%),
     radial-gradient(closest-side at 80% 20%, rgba(34,211,238,.14), transparent 70%),
     radial-gradient(closest-side at 60% 85%, rgba(52,211,153,.10), transparent 70%);
   filter: blur(26px);
-  pointer-events:none;
   opacity:.9;
   animation: floatGlow 10s ease-in-out infinite alternate;
+}
+.topbar, .grid, .card{
+  position: relative;
+  z-index: 1;
 }
 @keyframes floatGlow{
   from { transform: translate3d(0,0,0) scale(1); }
@@ -100,34 +108,18 @@ body::before{
 
 /* ===== Card ===== */
 .card{
-  background: linear-gradient(180deg, var(--card), var(--card2));
-  border:1px solid rgba(255,255,255,.10);
   border-radius: var(--radius);
-  padding: 16px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--card), var(--card2)) padding-box,
+    linear-gradient(120deg,
+      rgba(109,94,252,.55),
+      rgba(34,211,238,.45),
+      rgba(52,211,153,.40)
+    ) border-box;
   box-shadow: var(--shadow);
-  position:relative;
-  overflow:hidden;
-}
-
-/* neon border accent */
-.card::before{
-  content:"";
-  position:absolute;
-  inset:-1px;
-  border-radius: calc(var(--radius) + 1px);
-  padding:1px;
-  background: linear-gradient(120deg,
-    rgba(109,94,252,.55),
-    rgba(34,211,238,.45),
-    rgba(52,211,153,.40)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  opacity:.55;
-  pointer-events:none;
+  position: relative;
+  overflow: hidden;
 }
 
 h1, h2, h3{
